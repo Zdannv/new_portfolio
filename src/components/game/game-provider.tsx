@@ -1,9 +1,9 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import { playSfx } from "@/lib/sfx";
-import { AchievementIcon } from "./achievement-icon";
+import { GameCenterBanner, type BannerData } from "./ios";
 
 export const ACHIEVEMENTS = [
   { id: "start", title: "Press Start", desc: "Booted up the portfolio.", hint: "Just show up." },
@@ -27,6 +27,8 @@ type GameCtx = {
   sfx: (name: SfxName) => void;
   unlocked: Set<AchievementId>;
   unlock: (id: AchievementId) => void;
+  /** Call once when the intro finishes: unlocks "start" or greets a returning player. */
+  greet: () => void;
   bump: (counter: string, threshold: number, id: AchievementId) => void;
   xp: number;
   panelOpen: boolean;
@@ -59,7 +61,7 @@ function writeStore(key: string, value: unknown) {
   }
 }
 
-type Toast = { key: number; id: AchievementId | "complete" };
+type Toast = { key: number; data: BannerData };
 
 export function GameProvider({ children }: { children: React.ReactNode }) {
   const [soundOn, setSoundOn] = useState(false);
@@ -87,11 +89,16 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     if (soundRef.current) playSfx(name);
   }, []);
 
-  const pushToast = useCallback((id: Toast["id"]) => {
-    const key = Date.now() + Math.random();
-    setToasts((t) => [...t.slice(-2), { key, id }]);
-    window.setTimeout(() => setToasts((t) => t.filter((x) => x.key !== key)), 4200);
-  }, []);
+  const dismiss = useCallback((key: number) => setToasts((t) => t.filter((x) => x.key !== key)), []);
+
+  const pushToast = useCallback(
+    (data: BannerData) => {
+      const key = Date.now() + Math.random();
+      setToasts((t) => [{ key, data }, ...t].slice(0, 3));
+      window.setTimeout(() => dismiss(key), 4200);
+    },
+    [dismiss]
+  );
 
   const unlock = useCallback(
     (id: AchievementId) => {
@@ -106,14 +113,30 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       unlockedRef.current = next;
       setUnlocked(next);
       writeStore(STORE_KEY, [...next]);
-      pushToast(id);
+      const a = ACHIEVEMENTS.find((x) => x.id === id)!;
+      pushToast({ kind: "achievement", id, title: a.title, desc: a.desc });
       if (soundRef.current) playSfx("unlock");
       if (next.size === ACHIEVEMENTS.length) {
-        window.setTimeout(() => pushToast("complete"), 900);
+        window.setTimeout(() => pushToast({ kind: "complete" }), 900);
       }
     },
     [pushToast]
   );
+
+  const greeted = useRef(false);
+  const greet = useCallback(() => {
+    if (!hydrated.current) {
+      window.setTimeout(greet, 120);
+      return;
+    }
+    if (greeted.current) return;
+    greeted.current = true;
+    if (unlockedRef.current.has("start")) {
+      pushToast({ kind: "welcome", count: unlockedRef.current.size, total: ACHIEVEMENTS.length });
+    } else {
+      unlock("start");
+    }
+  }, [pushToast, unlock]);
 
   const bump = useCallback(
     (counter: string, threshold: number, id: AchievementId) => {
@@ -171,6 +194,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       sfx,
       unlocked,
       unlock,
+      greet,
       bump,
       xp: unlocked.size * 100,
       panelOpen,
@@ -180,41 +204,17 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       party,
       setParty,
     }),
-    [soundOn, toggleSound, sfx, unlocked, unlock, bump, panelOpen, paletteOpen, setPaletteOpen, party, setParty]
+    [soundOn, toggleSound, sfx, unlocked, unlock, greet, bump, panelOpen, paletteOpen, setPaletteOpen, party, setParty]
   );
 
   return (
     <Ctx.Provider value={value}>
       <MotionConfig reducedMotion="user">{children}</MotionConfig>
-      <div
-        className="pointer-events-none fixed bottom-4 left-4 right-4 z-[90] flex flex-col items-start gap-2 sm:right-auto"
-        aria-live="polite"
-      >
-        <AnimatePresence>
-          {toasts.map((t) => {
-            const a = t.id === "complete" ? null : ACHIEVEMENTS.find((x) => x.id === t.id);
-            return (
-              <motion.div
-                key={t.key}
-                layout
-                initial={{ opacity: 0, x: -40, scale: 0.9 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: -40, scale: 0.9 }}
-                transition={{ type: "spring", stiffness: 420, damping: 30 }}
-                className="pointer-events-auto flex w-full max-w-[340px] items-center gap-3 rounded-xl border border-white/10 bg-ink-800/95 p-3 pr-4 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] backdrop-blur"
-              >
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-xp text-ink">
-                  <AchievementIcon id={t.id} className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="font-pixel text-[10px] uppercase tracking-wider text-xp">
-                    {a ? "Achievement unlocked · +100 XP" : "100% complete"}
-                  </p>
-                  <p className="truncate text-sm font-semibold text-paper">{a ? a.title : "You found everything. Thanks for playing!"}</p>
-                </div>
-              </motion.div>
-            );
-          })}
+      <div className="pointer-events-none fixed inset-x-0 top-3 z-[98] flex flex-col items-center gap-2 px-3" aria-live="polite">
+        <AnimatePresence initial={false}>
+          {toasts.map((t) => (
+            <GameCenterBanner key={t.key} data={t.data} onDismiss={() => dismiss(t.key)} />
+          ))}
         </AnimatePresence>
       </div>
     </Ctx.Provider>

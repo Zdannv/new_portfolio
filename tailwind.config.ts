@@ -19,6 +19,7 @@ const config = {
         display: ["var(--font-unbounded)", ...fontFamily.sans],
         pixel: ["var(--font-silkscreen)", ...fontFamily.mono],
         headline: ["var(--font-unbounded)", ...fontFamily.sans],
+        ios: ["-apple-system", "BlinkMacSystemFont", "\"SF Pro Text\"", "\"SF Pro Display\"", "var(--font-geist)", "system-ui", "sans-serif"],
       },
       colors: {
         ink: {

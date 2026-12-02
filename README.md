@@ -16,7 +16,7 @@ npm run build
 
 | Feature | Where |
 | --- | --- |
-| Boot screen (first visit per session; click or press any key to skip) | `components/game/boot-screen.tsx` |
+| iPhone-style boot screen with swipe-up unlock (first visit per session) | `components/game/boot-screen.tsx` |
 | Pixel field that lights up around the cursor; click for a ripple | `components/fx/pixel-field.tsx` |
 | Holographic player card: tilt it, click to flip | `components/sections/player-card.tsx` |
 | Pinned horizontal "level select" for the featured projects | `components/sections/level-select.tsx` |
@@ -24,8 +24,8 @@ npm run build
 | Quest log timeline drawn as you scroll | `components/sections/quest-log.tsx` |
 | 3D skill keyboard: click keys or type the letters | `components/sections/skill-keyboard.tsx` |
 | Trophy room with evidence lightbox, plus a certificate inventory | `components/sections/trophy-room.tsx` |
-| 10 visitor achievements, saved in localStorage | `components/game/game-provider.tsx` |
-| Command palette (⌘K, Ctrl+K or `/`) | `components/game/command-palette.tsx` |
+| 10 visitor achievements as Game Center banners and a Game Center sheet, saved in localStorage | `components/game/game-provider.tsx`, `components/game/ios.tsx` |
+| Spotlight-style search (⌘K, Ctrl+K or `/`) | `components/game/command-palette.tsx` |
 | Chiptune sound effects synthesised with Web Audio (off by default) | `lib/sfx.ts` |
 | Pixel-wipe page transitions | `app/template.tsx` |
 | Konami code (↑↑↓↓←→←→BA) | party mode |

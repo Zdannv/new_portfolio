@@ -70,6 +70,92 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    slug: "cleanova",
+    title: "Cleanova",
+    tagline: "A jewelry-care brand I run: the storefront plus Cleanova Circle, its learning community.",
+    year: "2025 – now",
+    role: "Founder · Solo full-stack developer",
+    team: "Solo",
+    status: "Live",
+    categories: ["web", "business"],
+    featured: true,
+    accent: "#A898FF",
+    accent2: "#3A2470",
+    inkOnAccent: true,
+    summary:
+      "Cleanova makes plant-based jewelry cleaner. I built the brand site and Cleanova Circle, a members' platform with video courses, articles and discussions, plus tools such as Cek Kilau (a 30-second condition check), Lemari Perhiasan (a jewelry wardrobe with care reminders) and Galeri Kilau (a before-and-after gallery).",
+    problem:
+      "A cleaning product is only as good as how people use it. Cleanova Circle teaches customers to care for their pieces and gives them a reason to come back after they buy.",
+    features: [
+      { title: "Video courses that remember", body: "Resume playback, progress tracking, bookmarks and notes. Content is protected by row-level security and signed URLs." },
+      { title: "Community", body: "Nested discussions, and trending videos ranked by real engagement." },
+      { title: "Cek Kilau & Lemari Perhiasan", body: "Check a piece's condition in about 30 seconds and get care reminders for each item." },
+      { title: "Docs-to-web CMS", body: "Upload a .docx and it becomes a Markdown article, with a live preview editor and a mobile-first dashboard." },
+      { title: "Automations", body: "NextAuth sign-in, and welcome emails through Nodemailer." },
+    ],
+    metrics: [
+      { value: "5,000+", label: "products sold" },
+      { value: "3", label: "member tools" },
+      { value: "1", label: "person, design to deploy" },
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Supabase", "NextAuth.js", "Nodemailer", "Vercel"],
+    cover: { src: "/work/cleanova/cover.webp", alt: "Cleanova brand site hero", frame: "desktop" },
+    phone: { src: "/work/cleanova/mobile.webp", alt: "Cleanova on a phone", frame: "mobile" },
+    gallery: [
+      { src: "/work/cleanova/circle.webp", alt: "Cleanova Circle: Cek Kilau, Lemari Perhiasan and Galeri Kilau", frame: "desktop" },
+      { src: "/work/cleanova/community.webp", alt: "Cleanova community section", frame: "desktop" },
+      { src: "/work/cleanova/mobile.webp", alt: "Cleanova on mobile", frame: "mobile" },
+      { src: "/cleanovac1.png", alt: "Cleanova Circle video learning portal", frame: "desktop" },
+      { src: "/cleanovac2.png", alt: "Cleanova Circle screen", frame: "desktop" },
+      { src: "/cleanovac3.png", alt: "Cleanova Circle screen", frame: "desktop" },
+    ],
+    links: { live: "https://cleanova.id", github: "https://github.com/Zdannv/Cleanova-Circle" },
+  },
+  {
+    slug: "navika",
+    title: "Navika",
+    tagline: "An AI-powered career journey: find a profession, get a roadmap, level up daily.",
+    year: "2026",
+    role: "Full-Stack Developer (solo build)",
+    team: "Solo, for Sub1 Studio",
+    status: "Early access",
+    categories: ["web", "ai"],
+    featured: true,
+    accent: "#7C3AED",
+    accent2: "#3B82F6",
+    summary:
+      "Navika helps students, schools and professionals find the right profession, build a personal roadmap and take a small step toward it every day. It is built “database first, AI second”: a curated career knowledge base drives the roadmaps, and AI only fills the gaps.",
+    problem:
+      "Most career tests stop at a label (“you are an Investigative type”) and leave you there. Navika keeps going: which profession, which skills you're missing, and what to do this week.",
+    features: [
+      { title: "Career DNA", body: "A six-step profile of industry interests, activities, strengths and work style, grounded in RIASEC interest types mapped from O*NET." },
+      { title: "Explore 300+ professions", body: "Search, filter and compare careers with match scores, gap analysis for hard skills, soft skills and tools, and salary and career-path insights." },
+      { title: "Personal roadmap", body: "Stages, milestones and activities generated from the knowledge base, not made up by an LLM." },
+      { title: "Quests & XP", body: "Daily quests, XP and milestone tracking turn a career plan into a game." },
+      { title: "Career knowledge graph", body: "Professions, skills, education, certifications, industries and salaries linked into one graph." },
+      { title: "Secure by default", body: "Supabase Auth with row-level security and a JWT-verified FastAPI backend." },
+    ],
+    metrics: [
+      { value: "300+", label: "professions" },
+      { value: "5,000+", label: "skills & activities" },
+      { value: "6", label: "step Career DNA" },
+      { value: "Nov 2026", label: "usability tested" },
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "FastAPI", "Supabase", "Row-level security", "PostHog"],
+    story:
+      "I refactored an earlier one-shot “CareerPath AI” generator into a stateful journey app: locked down security (removed leaked keys, added JWT verification and row-level security), rebuilt the schema as migrations, imported the full knowledge base, and then iterated on what usability testing in November 2026 showed.",
+    cover: { src: "/work/navika/cover.webp", alt: "Navika landing page", frame: "desktop" },
+    phone: { src: "/work/navika/mobile-detail.webp", alt: "Navika profession detail on a phone", frame: "mobile" },
+    gallery: [
+      { src: "/work/navika/career-dna.webp", alt: "Career DNA step 1: industry interests", frame: "desktop" },
+      { src: "/work/navika/mobile-detail.webp", alt: "Profession detail page on mobile", frame: "mobile" },
+      { src: "/work/navika/mobile-path.webp", alt: "Choosing a career path on mobile", frame: "mobile" },
+      { src: "/work/navika/knowledge-graph.webp", alt: "Navika career knowledge graph illustration", frame: "plain" },
+      { src: "/work/navika/dashboard.webp", alt: "Navika dashboard section", frame: "plain" },
+    ],
+    links: { live: "https://career-path-two-alpha.vercel.app", github: "https://github.com/Zdannv/career-path" },
+  },
+  {
     slug: "love-quest",
     title: "Love Quest",
     tagline: "A couple game you customise and play together, sold as a digital gift.",
@@ -94,7 +180,7 @@ export const PROJECTS: Project[] = [
       { title: "Music made in the browser", body: "Copyright-free soundtracks synthesised live with the Web Audio API, plus a 3D pet the couple raises together." },
     ],
     metrics: [
-      { value: "50+", label: "orders" },
+      { value: "1,000+", label: "orders" },
       { value: "120", label: "levels for two" },
       { value: "21", label: "mini-game types" },
       { value: "0", label: "installs needed" },
@@ -155,50 +241,6 @@ export const PROJECTS: Project[] = [
     links: { playStore: "https://play.google.com/store/apps/details?id=com.adibasa.app" },
   },
   {
-    slug: "navika",
-    title: "Navika",
-    tagline: "An AI-powered career journey: find a profession, get a roadmap, level up daily.",
-    year: "2026",
-    role: "Full-Stack Developer (solo build)",
-    team: "Solo, for Sub1 Studio",
-    status: "Early access",
-    categories: ["web", "ai"],
-    featured: true,
-    accent: "#7C3AED",
-    accent2: "#3B82F6",
-    summary:
-      "Navika helps students, schools and professionals find the right profession, build a personal roadmap and take a small step toward it every day. It is built “database first, AI second”: a curated career knowledge base drives the roadmaps, and AI only fills the gaps.",
-    problem:
-      "Most career tests stop at a label (“you are an Investigative type”) and leave you there. Navika keeps going: which profession, which skills you're missing, and what to do this week.",
-    features: [
-      { title: "Career DNA", body: "A six-step profile of industry interests, activities, strengths and work style, grounded in RIASEC interest types mapped from O*NET." },
-      { title: "Explore 300+ professions", body: "Search, filter and compare careers with match scores, gap analysis for hard skills, soft skills and tools, and salary and career-path insights." },
-      { title: "Personal roadmap", body: "Stages, milestones and activities generated from the knowledge base, not made up by an LLM." },
-      { title: "Quests & XP", body: "Daily quests, XP and milestone tracking turn a career plan into a game." },
-      { title: "Career knowledge graph", body: "Professions, skills, education, certifications, industries and salaries linked into one graph." },
-      { title: "Secure by default", body: "Supabase Auth with row-level security and a JWT-verified FastAPI backend." },
-    ],
-    metrics: [
-      { value: "300+", label: "professions" },
-      { value: "5,000+", label: "skills & activities" },
-      { value: "6", label: "step Career DNA" },
-      { value: "Nov 2026", label: "usability tested" },
-    ],
-    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "FastAPI", "Supabase", "Row-level security", "PostHog"],
-    story:
-      "I refactored an earlier one-shot “CareerPath AI” generator into a stateful journey app: locked down security (removed leaked keys, added JWT verification and row-level security), rebuilt the schema as migrations, imported the full knowledge base, and then iterated on what usability testing in November 2026 showed.",
-    cover: { src: "/work/navika/cover.webp", alt: "Navika landing page", frame: "desktop" },
-    phone: { src: "/work/navika/mobile-detail.webp", alt: "Navika profession detail on a phone", frame: "mobile" },
-    gallery: [
-      { src: "/work/navika/career-dna.webp", alt: "Career DNA step 1: industry interests", frame: "desktop" },
-      { src: "/work/navika/mobile-detail.webp", alt: "Profession detail page on mobile", frame: "mobile" },
-      { src: "/work/navika/mobile-path.webp", alt: "Choosing a career path on mobile", frame: "mobile" },
-      { src: "/work/navika/knowledge-graph.webp", alt: "Navika career knowledge graph illustration", frame: "plain" },
-      { src: "/work/navika/dashboard.webp", alt: "Navika dashboard section", frame: "plain" },
-    ],
-    links: { live: "https://career-path-two-alpha.vercel.app", github: "https://github.com/Zdannv/career-path" },
-  },
-  {
     slug: "batik-firda",
     title: "Batik Firda × MotifLab",
     tagline: "A Pekalongan batik store with AR try-on and a design-your-own batik studio.",
@@ -239,48 +281,6 @@ export const PROJECTS: Project[] = [
     ],
     links: { live: "https://batikfirda.com/motiflab" },
     liveLabel: "Try MotifLab",
-  },
-  {
-    slug: "cleanova",
-    title: "Cleanova",
-    tagline: "A jewelry-care brand I run: the storefront plus Cleanova Circle, its learning community.",
-    year: "2025 – now",
-    role: "Founder · Solo full-stack developer",
-    team: "Solo",
-    status: "Live",
-    categories: ["web", "business"],
-    featured: true,
-    accent: "#A898FF",
-    accent2: "#3A2470",
-    inkOnAccent: true,
-    summary:
-      "Cleanova makes plant-based jewelry cleaner. I built the brand site and Cleanova Circle, a members' platform with video courses, articles and discussions, plus tools such as Cek Kilau (a 30-second condition check), Lemari Perhiasan (a jewelry wardrobe with care reminders) and Galeri Kilau (a before-and-after gallery).",
-    problem:
-      "A cleaning product is only as good as how people use it. Cleanova Circle teaches customers to care for their pieces and gives them a reason to come back after they buy.",
-    features: [
-      { title: "Video courses that remember", body: "Resume playback, progress tracking, bookmarks and notes. Content is protected by row-level security and signed URLs." },
-      { title: "Community", body: "Nested discussions, and trending videos ranked by real engagement." },
-      { title: "Cek Kilau & Lemari Perhiasan", body: "Check a piece's condition in about 30 seconds and get care reminders for each item." },
-      { title: "Docs-to-web CMS", body: "Upload a .docx and it becomes a Markdown article, with a live preview editor and a mobile-first dashboard." },
-      { title: "Automations", body: "NextAuth sign-in, and welcome emails through Nodemailer." },
-    ],
-    metrics: [
-      { value: "5,000+", label: "products sold" },
-      { value: "3", label: "member tools" },
-      { value: "1", label: "person, design to deploy" },
-    ],
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Supabase", "NextAuth.js", "Nodemailer", "Vercel"],
-    cover: { src: "/work/cleanova/cover.webp", alt: "Cleanova brand site hero", frame: "desktop" },
-    phone: { src: "/work/cleanova/mobile.webp", alt: "Cleanova on a phone", frame: "mobile" },
-    gallery: [
-      { src: "/work/cleanova/circle.webp", alt: "Cleanova Circle: Cek Kilau, Lemari Perhiasan and Galeri Kilau", frame: "desktop" },
-      { src: "/work/cleanova/community.webp", alt: "Cleanova community section", frame: "desktop" },
-      { src: "/work/cleanova/mobile.webp", alt: "Cleanova on mobile", frame: "mobile" },
-      { src: "/cleanovac1.png", alt: "Cleanova Circle video learning portal", frame: "desktop" },
-      { src: "/cleanovac2.png", alt: "Cleanova Circle screen", frame: "desktop" },
-      { src: "/cleanovac3.png", alt: "Cleanova Circle screen", frame: "desktop" },
-    ],
-    links: { live: "https://cleanova.id", github: "https://github.com/Zdannv/Cleanova-Circle" },
   },
   {
     slug: "tonepal",
@@ -483,31 +483,6 @@ export const PROJECTS: Project[] = [
     gallery: [{ src: "/vehicare2.png", alt: "VehiCare workshop map", frame: "plain" }],
     links: { github: "https://github.com/Zdannv/vehicare" },
   },
-  {
-    slug: "ml-lab",
-    title: "ML Algorithms Lab",
-    tagline: "Eight classic machine-learning algorithms, from scratch, in one interactive demo.",
-    year: "2026",
-    role: "Student",
-    team: "Coursework",
-    status: "Coursework",
-    categories: ["ai"],
-    accent: "#C8FF2E",
-    accent2: "#3DD6FF",
-    inkOnAccent: true,
-    summary:
-      "Find-S, Bayes and HMAP, conditional probability, Naive Bayes, an ID3 decision tree, kNN with validation, clustering, and a neural network that reads seven-segment digits. Each one is implemented from scratch and packaged into one menu that pauses at every step, with a “try your own data” mode at the end.",
-    problem: "Algorithms make sense when you can watch every step, so the demo shows its working.",
-    features: [
-      { title: "Step-by-step", body: "Each program pauses at every stage: entropy and gain per node, priors and likelihoods, hypothesis updates." },
-      { title: "Try your own data", body: "Type new inputs and watch the model decide." },
-      { title: "One-click demo", body: "A single launcher sets up Python and runs a self-check before presenting." },
-    ],
-    metrics: [{ value: "8", label: "algorithms" }],
-    stack: ["Python", "NumPy", "Excel", "Java"],
-    gallery: [],
-    links: {},
-  },
 ];
 
 export type Quest = {
@@ -547,7 +522,7 @@ export const QUESTS: Quest[] = [
     summary:
       "Running two digital businesses on my own, from validating the idea to payments, automation and promotion.",
     loot: [
-      "Love Quest: 50+ orders of a customisable couple game, with checkout, account creation and sales reports fully automated.",
+      "Love Quest: 1,000+ orders of a customisable couple game, with checkout, account creation and sales reports fully automated.",
       "Cleanova: 5,000+ jewelry-care products sold, plus Cleanova Circle, a learning community I designed and built.",
     ],
     projects: ["love-quest", "cleanova"],
@@ -768,7 +743,7 @@ export const SKILL_KEYS: SkillKey[][] = [
   [
     { id: "ts", label: "TypeScript", hotkey: "T", group: "lang", width: 1.5, projects: ["navika", "cleanova", "batik-firda", "kndi-task-manager", "kndi-elearning"], note: "Strict mode by default. I enforced it across the KNDI front end." },
     { id: "js", label: "JavaScript", hotkey: "J", group: "lang", projects: ["love-quest"], note: "Love Quest is vanilla JS: 21 games, a CMS and a PWA without a framework." },
-    { id: "py", label: "Python", hotkey: "P", group: "lang", projects: ["tonepal", "career-recommender", "ml-lab", "kndi-task-manager"], note: "From FastAPI services to training speech models." },
+    { id: "py", label: "Python", hotkey: "P", group: "lang", projects: ["tonepal", "career-recommender", "kndi-task-manager"], note: "From FastAPI services to training speech models." },
     { id: "dart", label: "Dart", hotkey: "D", group: "lang", projects: ["adibasa", "streetware"], note: "All my Flutter apps." },
     { id: "kotlin", label: "Kotlin", hotkey: "K", group: "lang", projects: ["vehicare"], note: "Native Android, alongside Java." },
     { id: "go", label: "Go", hotkey: "G", group: "lang", projects: [], note: "Comfortable reading and writing Go services." },
@@ -793,7 +768,7 @@ export const SKILL_KEYS: SkillKey[][] = [
   [
     { id: "pytorch", label: "PyTorch", hotkey: "Y", group: "ai", width: 1.5, projects: ["tonepal"], note: "Trained TonePalNet (CNN + BiGRU) and exported it to ONNX." },
     { id: "llm", label: "LLM APIs", hotkey: "L", group: "ai", projects: ["adibasa", "batik-firda", "navika"], note: "Gemini and Groq, with guardrails and fallbacks." },
-    { id: "mlops", label: "MLflow", hotkey: "M", group: "ai", projects: ["ml-lab"], note: "Dicoding MLOps certificate: an end-to-end pipeline." },
+    { id: "mlops", label: "MLflow", hotkey: "M", group: "ai", projects: [], note: "Dicoding MLOps certificate: an end-to-end pipeline." },
     { id: "uiux", label: "UI/UX", hotkey: "U", group: "data", projects: ["adibasa", "love-quest", "navika"], note: "User-centred design, prototyping and usability testing." },
     { id: "tableau", label: "Tableau", hotkey: "B", group: "data", projects: [], note: "I train government staff to build dashboards." },
     { id: "net", label: "Networking", hotkey: "Q", group: "sec", width: 1.5, projects: [], note: "BNSP Junior Network Administrator: subnetting, routing and switching." },
@@ -808,19 +783,12 @@ export const TICKER = [
   "Rp116.7M development grant",
   "5,000+ ADIBASA downloads",
   "5,000+ Cleanova products sold",
-  "50+ Love Quest orders",
+  "1,000+ Love Quest orders",
   "GPA 3.75 / 4.00",
   "BNSP certified network admin",
   "Ex-intern @ Kyodo News Digital",
 ];
 
-export const STATS = [
-  { value: 12, suffix: "", label: "levels cleared", hint: "products shipped" },
-  { value: 5000, suffix: "+", label: "app downloads", hint: "ADIBASA on Play Store" },
-  { value: 5000, suffix: "+", label: "products sold", hint: "Cleanova" },
-  { value: 50, suffix: "+", label: "game orders", hint: "Love Quest" },
-  { value: 116.7, suffix: "M", prefix: "Rp", label: "grant secured", hint: "Ministry of Culture → BRIN–LPDP", decimals: 1 },
-];
 
 export const getProjectBySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug);
 export const getQuestBySlug = (slug: string) => QUESTS.find((q) => q.slug === slug);

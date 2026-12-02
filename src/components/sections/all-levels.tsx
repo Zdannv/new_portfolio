@@ -7,7 +7,6 @@ import { AnimatePresence, LayoutGroup, motion, useMotionValue, useSpring } from 
 import { ArrowUpRight } from "lucide-react";
 import { CATEGORY_LABEL, PROJECTS, type Category, type Project } from "@/lib/data";
 import { SectionHeading } from "@/components/fx/motion";
-import { ML_LAB_LINES, TerminalCover } from "@/components/project/frames";
 import { useGame } from "@/components/game/game-provider";
 
 const FILTERS: ("all" | Category)[] = ["all", "web", "mobile", "ai", "game", "business"];
@@ -111,7 +110,7 @@ function LevelCard({ project: p, n }: { project: Project; n: number }) {
             className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.06]"
           />
         ) : (
-          <TerminalCover title="ml-lab" lines={ML_LAB_LINES} className="h-full rounded-none border-0" />
+          <div className="h-full w-full" style={{ background: `linear-gradient(135deg, ${p.accent}55, ${p.accent2}22)` }} />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-transparent to-transparent" />
         <span className="absolute left-3 top-3 rounded bg-ink/80 px-2 py-1 font-pixel text-[9px] uppercase text-paper/80 backdrop-blur">

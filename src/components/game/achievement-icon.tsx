@@ -10,6 +10,7 @@ import {
   Star,
   Save,
   Crown,
+  Lock,
   type LucideIcon,
 } from "lucide-react";
 
@@ -25,6 +26,7 @@ const ICONS: Record<string, LucideIcon> = {
   konami: Star,
   save: Save,
   complete: Crown,
+  lock: Lock,
 };
 
 export function AchievementIcon({ id, className }: { id: string; className?: string }) {

@@ -97,7 +97,7 @@ export function HudHeader() {
                   sfx("select");
                   setPanelOpen(true);
                 }}
-                className="flex h-9 items-center gap-2 rounded-md border border-white/10 bg-white/[0.03] px-2.5 text-xs text-paper/80 transition-colors hover:border-xp/50 hover:text-paper"
+                className="flex h-9 items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] backdrop-blur-xl px-2.5 text-xs text-paper/80 transition-colors hover:border-xp/50 hover:text-paper"
                 aria-label={`Achievements: ${unlocked.size} of ${ACHIEVEMENTS.length}`}
                 data-cursor="Trophies"
               >
@@ -109,15 +109,17 @@ export function HudHeader() {
               </button>
               <button
                 onClick={toggleSound}
-                className="grid h-9 w-9 place-items-center rounded-md border border-white/10 bg-white/[0.03] text-paper/80 transition-colors hover:border-xp/50 hover:text-paper"
+                className={`grid h-9 w-9 place-items-center rounded-full border backdrop-blur-xl transition-colors ${
+                  soundOn ? "border-xp bg-xp text-ink" : "border-white/10 bg-white/[0.06] text-paper/80 hover:border-xp/50 hover:text-paper"
+                }`}
                 aria-label={soundOn ? "Mute sound effects" : "Turn on sound effects"}
                 aria-pressed={soundOn}
               >
-                {soundOn ? <Volume2 className="h-4 w-4 text-xp" /> : <VolumeX className="h-4 w-4" />}
+                {soundOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
               </button>
               <button
                 onClick={() => setPaletteOpen(true)}
-                className="hidden h-9 items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.03] px-2.5 text-xs text-paper/70 transition-colors hover:border-xp/50 hover:text-paper sm:flex"
+                className="hidden h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] backdrop-blur-xl px-2.5 text-xs text-paper/70 transition-colors hover:border-xp/50 hover:text-paper sm:flex"
                 aria-label="Open command palette"
               >
                 <Command className="h-3.5 w-3.5" />
@@ -125,7 +127,7 @@ export function HudHeader() {
               </button>
               <button
                 onClick={() => setMenuOpen((v) => !v)}
-                className="grid h-9 w-9 place-items-center rounded-md border border-white/10 bg-white/[0.03] text-paper lg:hidden"
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.06] backdrop-blur-xl text-paper lg:hidden"
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={menuOpen}
               >

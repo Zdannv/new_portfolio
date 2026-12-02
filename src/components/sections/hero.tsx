@@ -11,11 +11,11 @@ import { PROFILE, TICKER } from "@/lib/data";
 import { useGame } from "@/components/game/game-provider";
 
 const VERBS = [
+  { word: "buy", color: "#C9BEFF", project: "Cleanova", slug: "cleanova" },
+  { word: "plan careers with", color: "#A98BFF", project: "Navika", slug: "navika" },
   { word: "play", color: "#FF4D8D", project: "Love Quest", slug: "love-quest" },
   { word: "learn from", color: "#A3C24A", project: "ADIBASA", slug: "adibasa" },
   { word: "wear", color: "#6C7BFF", project: "Batik Firda", slug: "batik-firda" },
-  { word: "plan careers with", color: "#A98BFF", project: "Navika", slug: "navika" },
-  { word: "buy", color: "#C9BEFF", project: "Cleanova", slug: "cleanova" },
 ];
 
 function BouncyWord({ text, className, outline }: { text: string; className?: string; outline?: boolean }) {
@@ -30,7 +30,7 @@ function BouncyWord({ text, className, outline }: { text: string; className?: st
           initial={{ y: "105%", opacity: 0 }}
           animate={{ y: "0%", opacity: 1 }}
           transition={{ duration: 0.9, ease: EASE, delay: 0.25 + i * 0.045 }}
-          whileHover={{ y: -14, color: "#C8FF2E", transition: { type: "spring", stiffness: 500, damping: 12 } }}
+          whileHover={{ y: "-12%", color: "#C8FF2E", transition: { type: "spring", stiffness: 500, damping: 12 } }}
           onHoverStart={() => sfx("hover")}
         >
           {ch}
@@ -80,12 +80,13 @@ export function Hero() {
             <span>{PROFILE.location}</span>
           </motion.div>
 
-          <h1 className="font-display font-black uppercase leading-[0.86] tracking-[-0.03em] text-paper">
+          {/* Sized in container units so both lines always fit the column exactly. */}
+          <h1 className="font-display font-black uppercase leading-[0.86] tracking-[-0.03em] text-paper [container-type:inline-size]">
             <span className="sr-only">{PROFILE.name}</span>
-            <span className="block overflow-hidden whitespace-nowrap text-[10.4vw] text-paper/25 lg:text-[min(6.6vw,7.2rem)]" aria-hidden>
+            <span className="-mt-[0.14em] block overflow-hidden whitespace-nowrap pt-[0.14em] text-[11.3cqi] text-paper/25" aria-hidden>
               <BouncyWord text="Muhammad" />
             </span>
-            <span className="block overflow-hidden whitespace-nowrap text-[16vw] lg:text-[min(8.6vw,9.4rem)]" aria-hidden>
+            <span className="-mt-[0.14em] block overflow-hidden whitespace-nowrap pt-[0.14em] text-[17.3cqi]" aria-hidden>
               <BouncyWord text="Zaidan" />
               <motion.span
                 className="ml-1 inline-block h-[0.12em] w-[0.42em] translate-y-[-0.08em] bg-xp align-baseline"
@@ -190,7 +191,7 @@ export function Hero() {
       </div>
 
       <a
-        href="#stats"
+        href="#levels"
         className="absolute bottom-24 right-6 z-10 hidden items-center gap-2 font-pixel text-[10px] uppercase tracking-widest text-paper/40 hover:text-xp md:flex"
       >
         Scroll <ArrowDownRight className="h-3.5 w-3.5 animate-bounce" />

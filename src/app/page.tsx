@@ -1,5 +1,4 @@
 import { Hero } from "@/components/sections/hero";
-import { Stats } from "@/components/sections/stats";
 import { LevelSelect } from "@/components/sections/level-select";
 import { AllLevels } from "@/components/sections/all-levels";
 import { QuestLog } from "@/components/sections/quest-log";
@@ -11,7 +10,6 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Stats />
       <LevelSelect />
       <AllLevels />
       <QuestLog />

@@ -51,7 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <style>{`.boot-screen{display:none!important}`}</style>
         </noscript>
       </head>
-      <body className={cn(geist.variable, geistMono.variable, unbounded.variable, silkscreen.variable)}>
+      <body className={cn(geist.variable, geistMono.variable, unbounded.variable, silkscreen.variable)} suppressHydrationWarning>
         <GameProvider>
           <SmoothScroll>
             <a

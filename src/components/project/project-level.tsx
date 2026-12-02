@@ -8,7 +8,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Play } from "lucide-react"
 import { CATEGORY_LABEL, getProjectBySlug, PROJECTS, projectIndex } from "@/lib/data";
 import { EASE, Reveal, ScrambleText, SplitWords } from "@/components/fx/motion";
 import { Lightbox } from "@/components/fx/lightbox";
-import { ML_LAB_LINES, PhoneFrame, ShotView, TerminalCover } from "./frames";
+import { PhoneFrame, ShotView } from "./frames";
 import { useGame } from "@/components/game/game-provider";
 
 export function ProjectLevel({ slug }: { slug: string }) {
@@ -142,12 +142,10 @@ export function ProjectLevel({ slug }: { slug: string }) {
       {/* COVER */}
       <div ref={heroRef} className="container relative mt-16 md:mt-24">
         <motion.div style={{ scale: coverScale, rotateX: coverRotate, transformPerspective: 1400 }} className="relative origin-top">
-          {p.cover ? (
+          {p.cover && (
             <button className="block w-full text-left" onClick={() => p.gallery.length && setLb(-1)} data-cursor="Zoom" aria-label="Open screenshot">
               <ShotView shot={p.cover} url={p.links.live} priority />
             </button>
-          ) : (
-            <TerminalCover title="ml-lab — demo.py" lines={ML_LAB_LINES} className="aspect-[16/8] text-sm" />
           )}
           {p.phone && (
             <motion.div style={{ y: phoneY }} className="absolute -bottom-12 right-[4%] w-[22%] min-w-[120px] max-w-[240px]">

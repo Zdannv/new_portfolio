@@ -50,7 +50,7 @@ export function Cursor() {
   if (!enabled) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[100]" aria-hidden style={{ opacity: hidden ? 0 : 1 }}>
+    <div className="pointer-events-none fixed inset-0 z-[1000]" aria-hidden style={{ opacity: hidden ? 0 : 1 }}>
       {/* trailing frame */}
       <motion.div className="absolute left-0 top-0" style={{ x: rx, y: ry }}>
         <motion.div

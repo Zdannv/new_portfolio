@@ -70,32 +70,3 @@ export function ShotView({ shot, url, className, priority }: { shot: Shot; url?:
   if (shot.frame === "desktop") return <BrowserFrame src={shot.src} alt={shot.alt} url={url} className={className} priority={priority} />;
   return <PlainShot src={shot.src} alt={shot.alt} className={className} priority={priority} />;
 }
-
-/** Generated cover for projects without screenshots. */
-export function TerminalCover({ title, lines, className }: { title: string; lines: string[]; className?: string }) {
-  return (
-    <div className={cn("relative flex aspect-[16/10] flex-col overflow-hidden rounded-xl border border-white/10 bg-[#08080c] p-5 font-mono text-[11px] leading-relaxed text-paper/70", className)}>
-      <div className="mb-3 flex items-center gap-2 text-paper/40">
-        <span className="h-2 w-2 rounded-full bg-xp" /> {title}
-      </div>
-      {lines.map((l, i) => (
-        <p key={i} className={l.startsWith("$") ? "text-xp" : ""}>
-          {l}
-        </p>
-      ))}
-      <span className="mt-1 inline-block h-3 w-2 animate-blink bg-xp" />
-      <div className="dot-bg pointer-events-none absolute inset-0 opacity-40" />
-    </div>
-  );
-}
-
-export const ML_LAB_LINES = [
-  "$ python demo.py",
-  "[1] Find-S        [5] Decision Tree ID3",
-  "[2] Bayes · HMAP  [6] kNN + validation",
-  "[3] Conditional   [7] Clustering",
-  "[4] Naive Bayes   [8] JST seven-segment",
-  "> 5",
-  "Entropy(S) = 0.940 · Gain(Outlook) = 0.246",
-  "Root → Outlook ✓",
-];
