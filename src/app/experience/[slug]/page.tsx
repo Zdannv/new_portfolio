@@ -1,179 +1,111 @@
-import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import Image from "next/image";
-import { getExperienceBySlug, getImageById, getProjectBySlug } from "@/lib/data";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardFooter,
-} from "@/components/ui/card";
-import { CheckCircle, ArrowLeft, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
-import { Badge } from "@/components/ui/badge";
+import { notFound } from "next/navigation";
+import { ArrowLeft, Swords } from "lucide-react";
+import { getProjectBySlug, getQuestBySlug, QUESTS } from "@/lib/data";
 
-import { ParticleCanvas } from "@/components/particle-canvas";
-import { MouseGlow } from "@/components/mouse-glow";
-import { FloatingShapes } from "@/components/floating-shapes";
-import { TiltCard } from "@/components/tilt-card";
+type Props = { params: Promise<{ slug: string }> };
 
-type ExperiencePageProps = {
-  params: Promise<{
-    slug: string;
-  }>;
+const TYPE_COLOR: Record<string, string> = {
+  "Main quest": "#C8FF2E",
+  Founder: "#FF4D8D",
+  "Side quest": "#3DD6FF",
+  Guild: "#A98BFF",
 };
 
-export default async function ExperiencePage({ params }: ExperiencePageProps) {
+export function generateStaticParams() {
+  return QUESTS.map((q) => ({ slug: q.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const experience = getExperienceBySlug(slug);
+  const q = getQuestBySlug(slug);
+  if (!q) return {};
+  return { title: `${q.role} · ${q.org}`, description: q.summary };
+}
 
-  if (!experience) {
-    notFound();
-  }
-
-  const evidenceImages = experience.evidenceImageIds
-    .map(getImageById)
-    .filter(Boolean);
+export default async function ExperiencePage({ params }: Props) {
+  const { slug } = await params;
+  const q = getQuestBySlug(slug);
+  if (!q) notFound();
+  const color = TYPE_COLOR[q.type];
 
   return (
-    <div className="relative min-h-screen py-12 md:py-20 overflow-hidden">
-      {/* Background Systems */}
-      <ParticleCanvas />
-      <MouseGlow />
-      <FloatingShapes />
-
-      <div className="container relative z-10 max-w-5xl">
-        <div className="mb-8">
-          <Button asChild variant="ghost" className="hover:bg-white/5 hover:text-primary transition-colors" data-cursor-pointer>
-            <Link href="/">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Kembali ke Beranda
-            </Link>
-          </Button>
+    <article className="relative overflow-hidden pb-28 pt-28 md:pt-36">
+      <div className="pointer-events-none absolute -left-40 -top-40 h-[560px] w-[560px] rounded-full opacity-20 blur-[140px]" style={{ background: color }} />
+      <div className="grid-bg pointer-events-none absolute inset-x-0 top-0 h-[80vh] opacity-50 mask-fade-b" />
+      <div className="container relative max-w-4xl">
+        <Link href="/#quests" className="group inline-flex items-center gap-2 font-pixel text-[10px] uppercase text-paper/60 hover:text-paper">
+          <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" /> Quest log
+        </Link>
+        <div className="mt-12 flex flex-wrap items-center gap-3">
+          <span className="rounded px-2.5 py-1 font-pixel text-[10px] uppercase text-ink" style={{ background: color }}>
+            {q.type}
+          </span>
+          <span className="font-mono text-xs text-paper/50">{q.period}</span>
         </div>
+        <h1 className="mt-6 font-display text-[clamp(2.2rem,6vw,4.5rem)] font-black uppercase leading-[0.95] tracking-tight text-paper">{q.role}</h1>
+        <p className="mt-3 text-xl text-paper/60">{q.org}</p>
+        <p className="mt-10 text-pretty font-display text-xl leading-relaxed text-paper md:text-2xl">{q.summary}</p>
 
-        <header className="mb-12 text-center">
-          <Badge className="bg-primary/10 border-primary/30 text-primary mb-2">Experience Details</Badge>
-          <h1 className="font-headline text-4xl font-extrabold tracking-tight text-gradient sm:text-5xl drop-shadow-[0_2px_10px_rgba(251,146,60,0.2)]">
-            {experience.role}
-          </h1>
-          <p className="mt-2 text-xl font-semibold text-zinc-300">
-            at {experience.organization}
-          </p>
-          <p className="mt-1 text-sm font-mono text-primary/80">
-            {experience.period}
-          </p>
-        </header>
+        <h2 className="mt-14 font-pixel text-[10px] uppercase tracking-[0.2em]" style={{ color }}>
+          Loot
+        </h2>
+        <ul className="mt-5 space-y-4">
+          {q.loot.map((l) => (
+            <li key={l} className="panel flex gap-4 rounded-2xl p-5 text-paper/80">
+              <Swords className="mt-0.5 h-5 w-5 shrink-0" style={{ color }} />
+              <span className="leading-relaxed">{l}</span>
+            </li>
+          ))}
+        </ul>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          <main className="md:col-span-2 space-y-8">
-            {/* Description card */}
-            <section className="glass-card p-6 md:p-8 rounded-2xl border border-white/10">
-              <h2 className="text-xl font-bold mb-4 font-headline text-white border-b border-white/5 pb-2">
-                Responsibilities & Description
-              </h2>
-              <p className="text-zinc-300 leading-relaxed text-sm">
-                {experience.description}
-              </p>
-            </section>
+        {q.images && q.images.length > 0 && (
+          <>
+            <h2 className="mt-14 font-pixel text-[10px] uppercase tracking-[0.2em]" style={{ color }}>
+              Evidence
+            </h2>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              {q.images.map((img) => (
+                <figure key={img.src} className="overflow-hidden rounded-2xl border border-white/10 bg-ink-900">
+                  <div className="relative aspect-[4/3]">
+                    <Image src={img.src} alt={img.alt} fill sizes="(min-width:640px) 50vw, 100vw" className="object-cover" />
+                  </div>
+                  <figcaption className="p-3 text-xs text-paper/55">{img.alt}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </>
+        )}
 
-            {/* Achievements card */}
-            <section className="glass-card p-6 md:p-8 rounded-2xl border border-white/10">
-              <h2 className="text-xl font-bold mb-4 font-headline text-white border-b border-white/5 pb-2">
-                Key Achievements
-              </h2>
-              <ul className="space-y-4">
-                {experience.achievements.map((achievement, index) => (
-                  <li key={index} className="flex items-start">
-                    <div className="p-1 rounded-full bg-emerald-500/10 text-emerald-400 mr-3.5 mt-0.5 flex-shrink-0">
-                      <CheckCircle className="h-4 w-4" />
+        {q.projects && q.projects.length > 0 && (
+          <>
+            <h2 className="mt-14 font-pixel text-[10px] uppercase tracking-[0.2em]" style={{ color }}>
+              Levels from this quest
+            </h2>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              {q.projects.map((s) => {
+                const p = getProjectBySlug(s);
+                if (!p) return null;
+                return (
+                  <Link key={s} href={`/projects/${s}`} className="group overflow-hidden rounded-2xl border border-white/10 bg-ink-900 transition-colors hover:border-white/30">
+                    {p.cover && (
+                      <div className="relative aspect-[16/9] overflow-hidden">
+                        <Image src={p.cover.src} alt={p.cover.alt} fill sizes="(min-width:640px) 50vw, 100vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+                      </div>
+                    )}
+                    <div className="p-4">
+                      <p className="font-display text-lg font-bold text-paper">{p.title}</p>
+                      <p className="mt-1 text-sm text-paper/55">{p.tagline}</p>
                     </div>
-                    <span className="text-zinc-300 text-sm leading-relaxed">{achievement}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            {/* Related projects */}
-            {experience.relatedProjectSlugs && experience.relatedProjectSlugs.length > 0 && (
-              <section className="glass-card p-6 md:p-8 rounded-2xl border border-white/10">
-                <h2 className="text-xl font-bold mb-6 font-headline text-white border-b border-white/5 pb-2">
-                  Related Projects
-                </h2>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {experience.relatedProjectSlugs.map(slug => {
-                    const project = getProjectBySlug(slug);
-                    if (!project) return null;
-                    return (
-                      <TiltCard key={project.slug} glowColor="rgba(251, 146, 60, 0.15)" className="bg-card/20">
-                        <div className="flex flex-col h-full p-5 justify-between">
-                          <div>
-                            <h4 className="text-md font-bold text-white font-headline group-hover:text-primary transition-colors">{project.title}</h4>
-                            <p className="text-xs text-muted-foreground line-clamp-2 mt-2 leading-relaxed">{project.description}</p>
-                          </div>
-                          <div className="mt-4 pt-4 border-t border-white/5">
-                            <Button asChild variant="link" size="sm" className="p-0 text-primary hover:text-primary-foreground font-semibold flex items-center gap-1" data-cursor-pointer>
-                              <Link href={`/projects/${project.slug}`}>
-                                View Project <ArrowRight className="ml-1 h-3.5 w-3.5" />
-                              </Link>
-                            </Button>
-                          </div>
-                        </div>
-                      </TiltCard>
-                    );
-                  })}
-                </div>
-              </section>
-            )}
-          </main>
-
-          <aside className="space-y-8">
-            {evidenceImages.length > 0 && (
-              <section className="glass-card p-6 rounded-2xl border border-white/10">
-                <h3 className="text-lg font-bold mb-6 text-center font-headline text-white border-b border-white/5 pb-2">
-                  Visual Evidence
-                </h3>
-                <Carousel className="w-full max-w-xs mx-auto">
-                  <CarouselContent>
-                    {evidenceImages.map((image) => (
-                       image && (
-                        <CarouselItem key={image.id}>
-                          <div className="p-1">
-                            <Card className="border-0 bg-transparent overflow-hidden">
-                              <CardContent className="flex aspect-[4/3] items-center justify-center p-0 relative rounded-lg overflow-hidden bg-black/40">
-                                  <Image
-                                    src={image.imageUrl}
-                                    alt={image.description}
-                                    fill
-                                    className="object-cover rounded-md"
-                                     data-ai-hint={image.imageHint}
-                                  />
-                              </CardContent>
-                               <div className="p-3 text-center">
-                                  <p className="text-xs text-muted-foreground leading-normal">{image.description}</p>
-                              </div>
-                            </Card>
-                          </div>
-                        </CarouselItem>
-                      )
-                    ))}
-                  </CarouselContent>
-                  <CarouselPrevious className="left-2 bg-background/80 hover:bg-primary hover:text-black border-white/10" />
-                  <CarouselNext className="right-2 bg-background/80 hover:bg-primary hover:text-black border-white/10" />
-                </Carousel>
-              </section>
-            )}
-          </aside>
-        </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </>
+        )}
       </div>
-    </div>
+    </article>
   );
 }

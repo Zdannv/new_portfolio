@@ -4,27 +4,37 @@ const { fontFamily } = require("tailwindcss/defaultTheme");
 
 const config = {
   darkMode: ["class"],
-  content: [
-    "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
-    "./src/**/*.{ts,tsx}",
-  ],
+  content: ["./src/**/*.{ts,tsx}"],
   prefix: "",
   theme: {
     container: {
       center: true,
-      padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
+      padding: { DEFAULT: "1rem", sm: "1.5rem", lg: "2.5rem" },
+      screens: { "2xl": "1440px" },
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)", ...fontFamily.sans],
-        headline: ["var(--font-space-grotesk)", ...fontFamily.sans],
+        sans: ["var(--font-geist)", ...fontFamily.sans],
+        mono: ["var(--font-geist-mono)", ...fontFamily.mono],
+        display: ["var(--font-unbounded)", ...fontFamily.sans],
+        pixel: ["var(--font-silkscreen)", ...fontFamily.mono],
+        headline: ["var(--font-unbounded)", ...fontFamily.sans],
+        ios: ["-apple-system", "BlinkMacSystemFont", "\"SF Pro Text\"", "\"SF Pro Display\"", "var(--font-geist)", "system-ui", "sans-serif"],
       },
       colors: {
+        ink: {
+          DEFAULT: "#07070B",
+          900: "#0B0B11",
+          800: "#111119",
+          700: "#191924",
+          600: "#252533",
+        },
+        paper: "#F4F1EA",
+        xp: "#C8FF2E",
+        hot: "#FF4D8D",
+        sky: "#3DD6FF",
+        sun: "#FFB938",
+        grape: "#A98BFF",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -73,10 +83,30 @@ const config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
+        blink: {
+          "0%, 49%": { opacity: "1" },
+          "50%, 100%": { opacity: "0" },
+        },
+        "float-y": {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-10px)" },
+        },
+        scan: {
+          from: { transform: "translateY(-100%)" },
+          to: { transform: "translateY(100%)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        marquee: "marquee var(--marquee-duration, 40s) linear infinite",
+        blink: "blink 1s steps(1) infinite",
+        "float-y": "float-y 6s ease-in-out infinite",
+        scan: "scan 6s linear infinite",
       },
     },
   },
