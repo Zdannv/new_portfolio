@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Swords } from "lucide-react";
 import { getProjectBySlug, getQuestBySlug, QUESTS } from "@/lib/data";
+import { softGlow } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -33,7 +34,7 @@ export default async function ExperiencePage({ params }: Props) {
 
   return (
     <article className="relative overflow-hidden pb-28 pt-28 md:pt-36">
-      <div className="pointer-events-none absolute -left-40 -top-40 h-[560px] w-[560px] rounded-full opacity-20 blur-[140px]" style={{ background: color }} />
+      <div className="pointer-events-none absolute left-[-440px] top-[-440px] h-[1120px] w-[1120px] opacity-[0.17]" style={{ background: softGlow(color) }} />
       <div className="grid-bg pointer-events-none absolute inset-x-0 top-0 h-[80vh] opacity-50 mask-fade-b" />
       <div className="container relative max-w-4xl">
         <Link href="/#quests" className="group inline-flex items-center gap-2 font-pixel text-[10px] uppercase text-paper/60 hover:text-paper">

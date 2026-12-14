@@ -194,7 +194,7 @@ function StackedLevels() {
           <Reveal key={p.slug}>
             <Link href={`/projects/${p.slug}`} className="group block">
               <div className="relative">
-                <div className="absolute -inset-4 -z-10 rounded-3xl opacity-40 blur-2xl" style={{ background: `radial-gradient(closest-side, ${p.accent}55, transparent)` }} />
+                <div className="absolute -inset-10 -z-10 opacity-40" style={{ background: `radial-gradient(closest-side, ${p.accent}55, transparent)` }} />
                 {p.cover && <ShotView shot={p.cover} url={p.links.live} />}
                 {p.phone && (
                   <div className="absolute -bottom-6 right-3 w-[28%]">

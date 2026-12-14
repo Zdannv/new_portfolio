@@ -25,6 +25,19 @@ export function PixelField({ className }: { className?: string }) {
     let visible = true;
     let start = performance.now();
 
+    // Colour depends only on the energy `e`, so build the fill styles once instead of
+    // formatting thousands of rgba() strings every frame (lime near the cursor, faint paper elsewhere).
+    const LEVELS = 64;
+    const E_MAX = 1.1; // past this both the hue and the alpha are clamped
+    const PALETTE = Array.from({ length: LEVELS }, (_, k) => {
+      const e = (k / (LEVELS - 1)) * E_MAX;
+      const hot = Math.min(1, e);
+      const r = Math.round(244 + (200 - 244) * hot);
+      const g = Math.round(241 + (255 - 241) * hot);
+      const b = Math.round(234 + (46 - 234) * hot);
+      return `rgba(${r},${g},${b},${Math.min(0.9, 0.08 + e * 0.75)})`;
+    });
+
     const resize = () => {
       const r = canvas.getBoundingClientRect();
       w = r.width;
@@ -64,12 +77,7 @@ export function PixelField({ className }: { className?: string }) {
           }
           if (e < 0.04) continue;
           const s = 1.5 + Math.min(1, e) * 3.2;
-          const hot = Math.min(1, e);
-          // lime near the cursor, faint paper elsewhere
-          const r = Math.round(244 + (200 - 244) * hot);
-          const g = Math.round(241 + (255 - 241) * hot);
-          const b = Math.round(234 + (46 - 234) * hot);
-          ctx.fillStyle = `rgba(${r},${g},${b},${Math.min(0.9, 0.08 + e * 0.75)})`;
+          ctx.fillStyle = PALETTE[Math.min(LEVELS - 1, Math.round((e / E_MAX) * (LEVELS - 1)))];
           ctx.fillRect(x - s / 2, y - s / 2, s, s);
         }
       }

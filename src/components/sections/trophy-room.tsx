@@ -179,7 +179,7 @@ function InventorySlot({ item, index }: { item: Item; index: number }) {
         initial={false}
         animate={{ opacity: open ? 1 : 0, y: open ? 0 : 8, pointerEvents: open ? "auto" : "none" }}
         transition={{ duration: 0.18 }}
-        className="absolute inset-x-0 top-full z-20 mt-2 rounded-xl border bg-ink-800/95 p-3 text-xs shadow-xl backdrop-blur"
+        className="absolute inset-x-0 top-full z-20 mt-2 rounded-xl border bg-ink-800/95 p-3 text-xs shadow-xl"
         style={{ borderColor: `${r.color}55` }}
         role="tooltip"
       >
