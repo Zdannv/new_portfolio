@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Github, Instagram, Linkedin, Mail } from "lucide-react";
 import { PROFILE } from "@/lib/data";
+import { softGlow } from "@/lib/utils";
 import { Magnetic, SplitWords } from "@/components/fx/motion";
 import { useGame } from "@/components/game/game-provider";
 
@@ -32,11 +33,9 @@ export function SavePoint() {
   return (
     <section id="save" className="relative overflow-hidden py-28 md:py-40">
       <div className="grid-bg pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
-      <motion.div
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-xp/10 blur-[120px]"
-        animate={{ scale: [1, 1.15, 1] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-      />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[1000px] w-[1000px] -translate-x-1/2 -translate-y-1/2">
+        <div className="glow-breathe h-full w-full opacity-[0.09]" style={{ background: softGlow("#C8FF2E") }} />
+      </div>
       <div className="container relative text-center">
         <div className="flex items-center justify-center gap-3">
           <span className="font-pixel text-xs text-xp">05</span>

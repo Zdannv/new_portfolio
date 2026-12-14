@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Play } from "lucide-react";
 import { CATEGORY_LABEL, getProjectBySlug, PROJECTS, projectIndex } from "@/lib/data";
+import { softGlow } from "@/lib/utils";
 import { EASE, Reveal, ScrambleText, SplitWords } from "@/components/fx/motion";
 import { Lightbox } from "@/components/fx/lightbox";
 import { PhoneFrame, ShotView } from "./frames";
@@ -35,8 +36,8 @@ export function ProjectLevel({ slug }: { slug: string }) {
     <article style={{ ["--acc" as string]: p.accent, ["--acc2" as string]: p.accent2 }} className="relative overflow-hidden">
       {/* backdrop */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[120vh]">
-        <div className="absolute -left-40 -top-40 h-[640px] w-[640px] rounded-full opacity-30 blur-[140px]" style={{ background: p.accent }} />
-        <div className="absolute -right-40 top-40 h-[520px] w-[520px] rounded-full opacity-20 blur-[140px]" style={{ background: p.accent2 }} />
+        <div className="absolute left-[-440px] top-[-440px] h-[1200px] w-[1200px] opacity-[0.28]" style={{ background: softGlow(p.accent) }} />
+        <div className="absolute right-[-440px] top-[-120px] h-[1080px] w-[1080px] opacity-[0.16]" style={{ background: softGlow(p.accent2) }} />
         <div className="grid-bg absolute inset-0 opacity-50 mask-fade-b" />
       </div>
 

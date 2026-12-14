@@ -8,6 +8,7 @@ import { PixelField } from "@/components/fx/pixel-field";
 import { EASE, Magnetic, Marquee, ScrambleText } from "@/components/fx/motion";
 import { PlayerCard } from "./player-card";
 import { PROFILE, TICKER } from "@/lib/data";
+import { softGlow } from "@/lib/utils";
 import { useGame } from "@/components/game/game-provider";
 
 const VERBS = [
@@ -59,8 +60,8 @@ export function Hero() {
     <section ref={ref} id="top" className="relative flex min-h-[100svh] flex-col overflow-hidden pt-24">
       <PixelField className="absolute inset-0 h-full w-full" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,transparent_30%,var(--ink)_85%)]" />
-      <div className="pointer-events-none absolute -left-40 top-1/3 h-[480px] w-[480px] rounded-full bg-hot/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-20 top-10 h-[420px] w-[420px] rounded-full bg-xp/10 blur-[120px]" />
+      <div className="pointer-events-none absolute left-[-400px] top-1/3 -mt-[240px] h-[960px] w-[960px] opacity-[0.086]" style={{ background: softGlow("#FF4D8D") }} />
+      <div className="pointer-events-none absolute right-[-320px] top-[-200px] h-[900px] w-[900px] opacity-[0.078]" style={{ background: softGlow("#C8FF2E") }} />
 
       <div className="container relative z-10 grid flex-1 items-center gap-12 pb-10 lg:grid-cols-[1.35fr_1fr]">
         <motion.div style={{ y: yText, opacity: fade }} className="min-w-0">
@@ -159,7 +160,7 @@ export function Hero() {
             <Magnetic>
               <Link
                 href="/#save"
-                className="flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.03] px-6 py-4 text-paper backdrop-blur transition-colors hover:border-white/40"
+                className="flex items-center gap-2.5 rounded-xl border border-white/15 bg-ink/60 px-6 py-4 text-paper transition-colors hover:border-white/40"
               >
                 <Mail className="h-5 w-5" />
                 <span className="font-pixel text-xs uppercase">Co-op mode</span>
@@ -179,7 +180,7 @@ export function Hero() {
         </motion.div>
       </div>
 
-      <div className="relative z-10 border-y border-white/[0.07] bg-ink/60 py-4 backdrop-blur">
+      <div className="relative z-10 border-y border-white/[0.07] bg-ink/85 py-4">
         <Marquee duration={45}>
           {TICKER.map((t) => (
             <span key={t} className="mx-6 flex items-center gap-6 whitespace-nowrap font-pixel text-[11px] uppercase tracking-wider text-paper/70">

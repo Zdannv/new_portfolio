@@ -34,7 +34,7 @@ export function PlayerCard() {
   return (
     <div className="relative mx-auto w-[min(78vw,340px)] [perspective:1100px]">
       {/* glow */}
-      <div className="absolute -inset-8 -z-10 rounded-[40px] bg-[radial-gradient(closest-side,rgba(200,255,46,0.25),transparent)] blur-2xl" />
+      <div className="absolute -inset-14 -z-10 bg-[radial-gradient(closest-side,rgba(200,255,46,0.25),transparent)]" />
       <motion.div
         ref={ref}
         role="button"
@@ -84,7 +84,7 @@ export function PlayerCard() {
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
               {/* header */}
               <div className="absolute inset-x-0 top-0 flex items-center justify-between p-3">
-                <span className="rounded bg-ink/70 px-2 py-1 font-pixel text-[9px] uppercase text-xp backdrop-blur">Player 01</span>
+                <span className="rounded bg-ink/80 px-2 py-1 font-pixel text-[9px] uppercase text-xp">Player 01</span>
                 <span className="rounded bg-xp px-2 py-1 font-pixel text-[9px] uppercase text-ink" title="4th-year student">
                   LV.4
                 </span>
@@ -95,7 +95,7 @@ export function PlayerCard() {
                 <p className="font-display text-[2rem] font-black uppercase leading-none text-paper">Zaidan</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {ABILITIES.map((a) => (
-                    <span key={a} className="rounded-full border border-white/15 bg-white/[0.06] px-2 py-0.5 text-[10px] text-paper/80 backdrop-blur">
+                    <span key={a} className="rounded-full border border-white/15 bg-white/[0.08] px-2 py-0.5 text-[10px] text-paper/80">
                       {a}
                     </span>
                   ))}

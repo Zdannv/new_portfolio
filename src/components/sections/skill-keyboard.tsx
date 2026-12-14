@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useMotionValue, useSpring } from "framer-motion";
 import { Keyboard as KeyboardIcon } from "lucide-react";
 import { ALL_SKILLS, getProjectBySlug, SKILL_GROUPS, SKILL_KEYS, type SkillKey } from "@/lib/data";
+import { softGlow } from "@/lib/utils";
 import { ScrambleText, SectionHeading } from "@/components/fx/motion";
 import { useGame } from "@/components/game/game-provider";
 
@@ -45,7 +46,7 @@ export function SkillKeyboard() {
 
   return (
     <section ref={sectionRef} id="skills" className="relative overflow-hidden py-24 md:py-32">
-      <div className="pointer-events-none absolute inset-x-0 top-1/3 mx-auto h-[420px] max-w-4xl rounded-full blur-[140px]" style={{ background: `${group.color}14` }} />
+      <div className="pointer-events-none absolute inset-x-0 top-1/3 mx-auto -mt-[280px] h-[980px] max-w-[1456px] opacity-[0.053]" style={{ background: softGlow(group.color) }} />
       <div className="container relative">
         <SectionHeading
           index="03"
