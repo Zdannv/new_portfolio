@@ -96,7 +96,7 @@ export function GameCenterBanner({ data, onDismiss }: { data: BannerData; onDism
     >
       {data.kind === "welcome" ? (
         <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full ring-2 ring-xp/70">
-          <Image src="/work/profile/formal.webp" alt="" fill sizes="40px" className="object-cover object-top" />
+          <Image src="/work/profile/formal-pens.webp" alt="" fill sizes="40px" className="object-cover object-top" />
         </span>
       ) : (
         <AppIcon size={40} from={data.kind === "complete" ? "#FFD66B" : "#D8FF5C"} to={data.kind === "complete" ? "#FF9F1C" : "#6FC400"}>

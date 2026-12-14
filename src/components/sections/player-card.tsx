@@ -74,8 +74,8 @@ export function PlayerCard() {
           <div className="absolute inset-0 overflow-hidden rounded-[22px] border border-white/15 bg-ink-800 p-2.5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] [backface-visibility:hidden]">
             <div className="relative h-full w-full overflow-hidden rounded-[16px] bg-gradient-to-b from-[#1b1b28] to-ink">
               <Image
-                src="/work/profile/formal.webp"
-                alt="Muhammad Zaidan in a suit"
+                src="/work/profile/formal-pens.webp"
+                alt="Muhammad Zaidan in his PENS uniform in front of a blackboard"
                 fill
                 priority
                 sizes="340px"
@@ -130,7 +130,7 @@ export function PlayerCard() {
           {/* BACK */}
           <div className="absolute inset-0 overflow-hidden rounded-[22px] border border-white/15 bg-ink-800 p-2.5 [backface-visibility:hidden] [transform:rotateY(180deg)]">
             <div className="relative h-full w-full overflow-hidden rounded-[16px]">
-              <Image src="/work/profile/casual.webp" alt="Zaidan on a bridge by a sea temple" fill sizes="340px" className="object-cover" />
+              <Image src="/work/profile/casual-cafe.webp" alt="Zaidan working on a laptop in a café on a rainy evening" fill sizes="340px" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/10" />
               <div className="absolute inset-x-0 top-0 flex items-center justify-between p-3">
                 <span className="rounded bg-hot px-2 py-1 font-pixel text-[9px] uppercase text-ink">Off-duty mode</span>
